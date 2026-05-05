@@ -1,6 +1,9 @@
 import 'triangle.dart';
 
+/// Einstiegspunkt der Anwendung.
 void main() {
+  
+  ///erstellt ein Dreieck mit Werten in Zentimeter
   final t = Triangle.fromCm(3, 5);
   print(' Ursprünglich ');
   print(t);
@@ -16,6 +19,7 @@ void main() {
   print('\n Nach t.heightInInch = 2 ');
   print(t);
 
+  ///erstellt ein zweites Dreieck direkt mit Metern über den Universalkonstruktor
   final t2 = Triangle(width: 1, height: 0.5, system: MeasurementSystem.m);
   print('\n Triangle aus Metern ');
   print(t2);

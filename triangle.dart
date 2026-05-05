@@ -1,3 +1,5 @@
+
+/// Definiert Maßeinheiten mit ihrem Umrechnungsfaktor zu Millimeter
 enum MeasurementSystem {
   mm(1.0),
   cm(10.0),
@@ -6,26 +8,34 @@ enum MeasurementSystem {
   inch(25.4),
   feet(304.8);
 
+  /// Umrechnungsfaktor zu Millimeter
   final double factor;
   const MeasurementSystem(this.factor);
 }
 
+///Klasse mit Breite und Höhe eines Dreiecks.
+///durch Getter und Setter hat man Zugriff auf alle unterstützten Maßeinheiten
 class Triangle {
   double _widthInMm;
   double _heightInMm;
 
+  ///interner Konstruktor,direkte Erstellung nicht erlaubt
+  ///Breite und Höhe müssen größer als 0 sein
   Triangle._internal(this._widthInMm, this._heightInMm)
       : assert(_widthInMm > 0),
         assert(_heightInMm > 0);
 
-  factory Triangle({               //unversalkonstruktor nimmt werte entgegen und rechnet um
+  ///Unversalkonstruktor nimmt werte entgegen und rechnet um
+  factory Triangle({               
     required double width,
     required double height,
     required MeasurementSystem system,
   }) => Triangle._internal(width * system.factor, height * system.factor);
 
+  /// Erstellt ein [Triangle] mit Werten in Millimeter
   factory Triangle.fromMm(double width, double height) =>
       Triangle(width: width, height: height, system: MeasurementSystem.mm);
+  /// Erstellt ein [Triangle] mit Werten in Zentimeter
   factory Triangle.fromCm(double width, double height) =>
       Triangle(width: width, height: height, system: MeasurementSystem.cm);
   factory Triangle.fromDm(double width, double height) =>
@@ -37,7 +47,7 @@ class Triangle {
   factory Triangle.fromFeet(double width, double height) =>
       Triangle(width: width, height: height, system: MeasurementSystem.feet);
 
-  // Hilfsmethode zur Validierung
+  // Hilfsmethode zur Validierung, Wert muss größer als 0 sein
   double _v(double v) { assert(v > 0); return v; } //assert wird in app ignoriert
 
   // Getters – Breite
@@ -75,6 +85,9 @@ class Triangle {
   // Formel für die Dreiecksfläche
   double get areaInMm2 => 0.5 * _widthInMm * _heightInMm;
 
+  
+  ///gibt eine formatierte Textdarstellung des [Triangle] zurück.
+  ///zeigt Breite und Höhe in allen Maßeinheiten sowie die Fläche in mm².
   @override
   String toString() => '''
  Triangle 
